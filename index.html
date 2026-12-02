@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taurus Vital</title>
+<meta name="theme-color" content="#070604">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Taurus Vital">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070604'/%3E%3Cpath d='M14 20c4 6 10 8 18 8s14-2 18-8' stroke='%23E8BE6E' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='38' r='10' stroke='%23E8BE6E' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070604;--card:#110E09;--card2:#17130C;--line:rgba(232,190,110,.20);--line2:rgba(232,190,110,.38);
+  --gold:#E8BE6E;--gold2:#F6D98F;--cream:#F6E7C1;--text:#E9DEC6;--muted:#A8987A;--dim:#7a6c55;
+  --ok:#5BBF7A;--warn:#E8BE6E;--high:#E98A4F;--crit:#E5484D;--info:#7FB2E5;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Nunito Sans',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(120% 50% at 50% 0%,#1C150A 0%,#070604 60%) fixed,var(--bg);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(96px + var(--safe-b))}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 10px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:var(--serif);font-size:20px;color:var(--cream);letter-spacing:.3px}
+.brand small{display:block;font-size:10.5px;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase;font-weight:800}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--gold)}
+.iconbtn svg{width:20px;height:20px}
+h1,h2,h3{font-family:var(--serif);color:var(--cream);line-height:1.2}
+h1{font-size:27px}
+h2{font-size:22px;margin:22px 0 10px}
+h3{font-size:18px}
+p{color:var(--text)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+.card.gold{border-color:var(--line2);background:radial-gradient(120% 120% at 0 0,rgba(232,190,110,.12),transparent 60%),var(--card)}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;border:1px solid var(--line2);color:var(--gold2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px 16px;font-weight:800;font-size:16px;background:linear-gradient(180deg,#F6D98F,#C9973F);color:#1a1205;box-shadow:0 12px 26px -14px rgba(232,190,110,.8)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1.5px solid var(--line2);box-shadow:none}
+.btn.small{padding:10px 12px;font-size:14px;border-radius:12px;width:auto}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-size:22px;color:var(--cream)}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+input.in,select.in,textarea.in{width:100%;background:#0c0a06;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;color:var(--cream);outline:none}
+input.in:focus,select.in:focus,textarea.in:focus{border-color:var(--gold)}
+textarea.in{min-height:78px;resize:vertical}
+.bpin{display:grid;grid-template-columns:1fr auto 1fr 1fr;gap:8px;align-items:end}
+.bpin .sl{font-family:var(--serif);font-size:26px;color:var(--dim);padding-bottom:8px}
+.bpin input{text-align:center;font-size:22px;font-weight:800;padding:12px 6px}
+.bpin small{display:block;font-size:11px;color:var(--muted);text-align:center;margin-bottom:4px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.seg{display:flex;background:#0c0a06;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px;font-weight:800;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--gold);color:#1a1205}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#0c0a06;border-radius:99px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--text)}
+.chip.on{border-color:var(--gold);background:rgba(232,190,110,.14);color:var(--gold2)}
+.reading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.reading:first-child{border-top:0}
+.reading .v{font-family:var(--serif);font-size:20px;color:var(--cream)}
+.reading .v small{font-family:var(--sans);font-size:12.5px;color:var(--muted);font-weight:700;margin-left:4px}
+.cat{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:99px;border:1px solid currentColor}
+.del{border:0;background:none;color:var(--dim);font-size:18px;padding:4px 6px}
+.alert{border-radius:16px;padding:14px;margin-top:12px;font-size:14.5px;line-height:1.5}
+.alert.crit{background:rgba(229,72,77,.12);border:1.5px solid rgba(229,72,77,.6);color:#ffd6d6}
+.alert.info{background:rgba(127,178,229,.10);border:1px solid rgba(127,178,229,.45);color:#d7e7f7}
+.alert b{color:#fff}
+.check{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line2);flex-shrink:0;display:grid;place-items:center;background:#0c0a06;color:#1a1205;font-weight:900}
+.box.on{background:var(--gold);border-color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{aspect-ratio:1;border-radius:12px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--text);position:relative}
+.day.done{background:linear-gradient(180deg,#F6D98F,#C9973F);color:#1a1205;border-color:transparent}
+.day.today{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,190,110,.18)}
+.day.lock{opacity:.35}
+.day i{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.phase-h{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 8px}
+.phase-h b{font-family:var(--serif);font-size:17px;color:var(--cream)}
+.phase-h span{font-size:12.5px;color:var(--muted);font-weight:700}
+.progress{height:8px;border-radius:99px;background:rgba(232,190,110,.12);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#C9973F,#F6D98F);border-radius:99px}
+.sec{margin-top:14px}
+.sec h4{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:6px}
+.sec ul{padding-left:18px}
+.sec li{margin:4px 0;font-size:15px}
+.chart{position:relative;margin-top:6px}
+.chart svg{width:100%;height:auto;display:block}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line2);border-radius:10px;padding:7px 9px;font-size:12.5px;color:var(--cream);white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:3}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+table.t th{text-align:left;color:var(--muted);font-weight:700;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.t td{padding:8px 4px;border-bottom:1px solid rgba(232,190,110,.08);color:var(--text)}
+table.t td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(7,6,4,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{border:0;background:none;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:6px 2px;border-radius:12px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--gold2)}
+.empty{text-align:center;color:var(--muted);padding:18px 6px;font-size:14.5px}
+.toast{position:fixed;left:50%;bottom:calc(90px + var(--safe-b));transform:translateX(-50%);background:#000;border:1px solid var(--line2);color:var(--cream);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:18px 16px calc(20px + var(--safe-b))}
+.handle{width:44px;height:5px;border-radius:9px;background:var(--line2);margin:0 auto 12px}
+.disc{font-size:12.5px;color:var(--dim);line-height:1.55;margin-top:18px;text-align:center}
+.ob{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+.ob .logo{width:72px;height:72px;margin:0 auto 14px}
+.hidden{display:none!important}
+@media print{
+  body{background:#fff!important;color:#111}
+  nav.tabs,header.top,.noprint,.toast{display:none!important}
+  .app{max-width:none;padding:0}
+  .card{background:#fff!important;border:1px solid #ccc;break-inside:avoid}
+  h1,h2,h3,.stat b,.reading .v{color:#111!important}
+  p,td,li,.muted,.stat span,table.t th{color:#333!important}
+  .kicker{color:#7a5a1a!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<nav class="tabs hidden" id="tabs"><div class="in" id="tabsIn"></div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   TAURUS VITAL · 21-day guided program · blood pressure, medication,
+   symptoms, dashboard and phase reports. All data stays on the device.
+   ===================================================================== */
+"use strict";
+const KEY="taurus_vital_v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parseYmd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+const DAY=864e5;
+
+/* ---------- storage ---------- */
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){S=null;}
+  if(!S)S={lang:null,name:"",start:null,accepted:false,days:{},meds:[],medLog:{},unit:"mmHg"};
+  S.days=S.days||{};S.meds=S.meds||[];S.medLog=S.medLog||{};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(t("saveErr"));}}
+
+/* ---------- i18n ---------- */
+const T={
+en:{
+  tagline:"21-day guided program",welcome:"Welcome to Taurus Vital",
+  obText:"A 21-day guided program to organize your days, track your blood pressure, log your medication and symptoms, and follow your progress with clear reports.",
+  yourName:"Your first name",start:"Program start date",startHint:"Day 1 is the start date. You can start today.",
+  accept:"I understand that Taurus Vital is an educational self-tracking program. It does not replace my doctor, a diagnosis or a treatment, and I will not change or stop any medication without talking to my doctor.",
+  begin:"Start my 21 days",needAccept:"Please confirm the statement above.",needName:"Please enter your first name.",
+  tabToday:"Today",tabJourney:"Journey",tabDash:"Dashboard",tabMeds:"Medication",tabReports:"Reports",
+  hello:"Hello",dayOf:"Day {d} of 21",phase:"Phase",completed:"completed",
+  goal:"Today's goal",prep:"Preparation",ritual:"Ritual",reco:"Recommendations",tracking:"Tracking",
+  before:"Before",after:"After",beforeRitual:"Before the ritual",afterRitual:"After the ritual",
+  sys:"Systolic",dia:"Diastolic",pulse:"Pulse",optional:"optional",addReading:"Save reading",
+  readingsToday:"Readings of the day",noReadings:"No reading yet for this day.",
+  symptoms:"Symptoms today",note:"Note of the day",notePh:"How do you feel? Anything worth noting?",
+  medsToday:"Medication today",noMedsYet:"No medication added. You can add yours in the Medication tab.",
+  markDone:"Mark day {d} as completed",dayDone:"Day {d} completed",undo:"Undo",
+  needReading:"Log at least one reading to complete the day.",
+  invalid:"Check the values: systolic 60–260, diastolic 30–160, pulse 30–220, and systolic higher than diastolic.",
+  saved:"Saved",deleted:"Deleted",saveErr:"Could not save on this device.",
+  futureLock:"This day opens on {date}.",
+  journeyT:"Your 21-day journey",journeyS:"Tap a day to open it. Completed days are in gold.",
+  dashT:"Health dashboard",latest:"Latest reading",avg7:"7-day average",avgAll:"Program average",
+  readings:"Readings",adherence:"Days completed",medAdh:"Medication taken",
+  trend:"Trend of your readings",trendS:"Daily average of all readings, per program day.",
+  history:"Daily history",date:"Date",day:"Day",noData:"Log your first readings to see your dashboard.",
+  medsT:"Your medication",medsS:"Add the medication you take so you can check it off each day. This is only a personal log.",
+  medName:"Medication name",dose:"Dose",time:"Usual time",addMed:"Add medication",
+  medNeed:"Enter at least the medication name.",takenToday:"Taken today?",remove:"Remove",
+  medNote:"Never change, skip or stop a medication without talking to your doctor.",
+  reportsT:"Phase reports",reportsS:"A summary opens on days 7, 14 and 21. Show it to your doctor if you wish.",
+  reportOf:"Report · {p}",availOn:"Available on day {d}",open:"Open",
+  rDays:"Days completed",rReadings:"Readings logged",rBefore:"Average before",rAfter:"Average after",
+  rDiff:"Average difference after the ritual",rRange:"Lowest / highest",rSym:"Most frequent symptoms",rMeds:"Medication taken",
+  rNoSym:"No symptom logged",rNotes:"Notes of the phase",print:"Print / save as PDF",exportCsv:"Export readings (CSV)",
+  rDisc:"These figures are a personal log for information only. They are not a diagnosis. Discuss them with your doctor.",
+  settings:"Settings",language:"Language",editName:"First name",editStart:"Start date",saveSet:"Save",
+  reset:"Delete all my data",resetQ:"Delete all your Taurus Vital data on this device? This cannot be undone.",
+  howMeasure:"How to measure correctly",safety:"Safety",close:"Close",
+  catNormal:"Normal",catElev:"Elevated",catS1:"High · stage 1",catS2:"High · stage 2",catCrit:"Very high",catLow:"Low",
+  catNote:"Categories based on the American Heart Association reference ranges, for information only.",
+  critT:"Very high reading",
+  critB:"Sit quietly, wait 1 minute and measure again. If it is still 180/120 or higher, contact your doctor right away. If you also have chest pain, shortness of breath, back pain, numbness or weakness, vision changes or difficulty speaking, call emergency services now (112 in Europe, 911 in the US).",
+  lowT:"Low reading",lowB:"If you feel dizzy, faint or unwell, sit or lie down and contact your doctor.",
+  disc:"Taurus Vital is an educational program for personal organization and self-tracking. It does not replace a medical consultation, diagnosis or treatment. Do not change or stop any medication without talking to your doctor.",
+  phases:["Adaptation","Intensification","Consolidation"],
+  phaseDesc:["Days 1 to 7: set up your routine and your first readings to create a baseline for comparison.","Days 8 to 14: keep up the ritual, track regularly and observe your individual responses.","Days 15 to 21: stay consistent and review everything you have logged."],
+  sym:{none:"None",headache:"Headache",dizzy:"Dizziness",fatigue:"Fatigue",palp:"Palpitations",swelling:"Swelling",vision:"Blurred vision",breath:"Short of breath",nose:"Nosebleed"},
+  measure:["Avoid caffeine, smoking and exercise in the 30 minutes before.","Empty your bladder, then sit quietly for 5 minutes.","Back supported, feet flat on the floor, legs uncrossed.","Cuff on a bare upper arm, arm resting at heart level.","Don't talk during the measurement. Take 2 readings, 1 minute apart."],
+  medsDone:"{a} of {b}",today:"Today",welcomeBack:"Welcome back",
+  finishedT:"21 days completed",finishedS:"Open your final report and keep it for your next medical appointment."
+},
+fr:{
+  tagline:"Programme guidé de 21 jours",welcome:"Bienvenue dans Taurus Vital",
+  obText:"Un programme guidé de 21 jours pour organiser vos journées, suivre votre tension, noter vos médicaments et vos symptômes, et suivre vos progrès avec des bilans clairs.",
+  yourName:"Votre prénom",start:"Date de début du programme",startHint:"Le jour 1 est la date de début. Vous pouvez commencer aujourd'hui.",
+  accept:"Je comprends que Taurus Vital est un programme éducatif d'auto-suivi. Il ne remplace pas mon médecin, un diagnostic ou un traitement, et je ne modifierai ni n'arrêterai aucun médicament sans en parler à mon médecin.",
+  begin:"Commencer mes 21 jours",needAccept:"Merci de confirmer la phrase ci-dessus.",needName:"Merci d'indiquer votre prénom.",
+  tabToday:"Aujourd'hui",tabJourney:"Parcours",tabDash:"Tableau",tabMeds:"Traitement",tabReports:"Bilans",
+  hello:"Bonjour",dayOf:"Jour {d} sur 21",phase:"Phase",completed:"terminés",
+  goal:"Objectif du jour",prep:"Préparation",ritual:"Rituel",reco:"Recommandations",tracking:"Suivi",
+  before:"Avant",after:"Après",beforeRitual:"Avant le rituel",afterRitual:"Après le rituel",
+  sys:"Systolique",dia:"Diastolique",pulse:"Pouls",optional:"facultatif",addReading:"Enregistrer la mesure",
+  readingsToday:"Mesures du jour",noReadings:"Aucune mesure pour ce jour.",
+  symptoms:"Symptômes du jour",note:"Note du jour",notePh:"Comment vous sentez-vous ? Quelque chose à noter ?",
+  medsToday:"Traitement du jour",noMedsYet:"Aucun médicament ajouté. Vous pouvez ajouter les vôtres dans l'onglet Traitement.",
+  markDone:"Valider le jour {d}",dayDone:"Jour {d} terminé",undo:"Annuler",
+  needReading:"Enregistrez au moins une mesure pour valider la journée.",
+  invalid:"Vérifiez les valeurs : systolique 60–260, diastolique 30–160, pouls 30–220, et la systolique doit être supérieure à la diastolique.",
+  saved:"Enregistré",deleted:"Supprimé",saveErr:"Impossible d'enregistrer sur cet appareil.",
+  futureLock:"Ce jour s'ouvre le {date}.",
+  journeyT:"Votre parcours de 21 jours",journeyS:"Touchez un jour pour l'ouvrir. Les jours terminés sont en doré.",
+  dashT:"Tableau de bord santé",latest:"Dernière mesure",avg7:"Moyenne 7 jours",avgAll:"Moyenne du programme",
+  readings:"Mesures",adherence:"Jours terminés",medAdh:"Médicaments pris",
+  trend:"Évolution de vos mesures",trendS:"Moyenne quotidienne de toutes les mesures, par jour du programme.",
+  history:"Historique quotidien",date:"Date",day:"Jour",noData:"Enregistrez vos premières mesures pour voir votre tableau de bord.",
+  medsT:"Votre traitement",medsS:"Ajoutez les médicaments que vous prenez pour les cocher chaque jour. C'est uniquement un carnet personnel.",
+  medName:"Nom du médicament",dose:"Dose",time:"Heure habituelle",addMed:"Ajouter le médicament",
+  medNeed:"Indiquez au moins le nom du médicament.",takenToday:"Pris aujourd'hui ?",remove:"Retirer",
+  medNote:"Ne modifiez, ne sautez et n'arrêtez jamais un médicament sans en parler à votre médecin.",
+  reportsT:"Bilans par phase",reportsS:"Un bilan s'ouvre aux jours 7, 14 et 21. Montrez-le à votre médecin si vous le souhaitez.",
+  reportOf:"Bilan · {p}",availOn:"Disponible au jour {d}",open:"Ouvrir",
+  rDays:"Jours terminés",rReadings:"Mesures enregistrées",rBefore:"Moyenne avant",rAfter:"Moyenne après",
+  rDiff:"Écart moyen après le rituel",rRange:"Plus basse / plus haute",rSym:"Symptômes les plus fréquents",rMeds:"Médicaments pris",
+  rNoSym:"Aucun symptôme noté",rNotes:"Notes de la phase",print:"Imprimer / enregistrer en PDF",exportCsv:"Exporter les mesures (CSV)",
+  rDisc:"Ces chiffres sont un carnet personnel, à titre indicatif. Ce n'est pas un diagnostic. Parlez-en avec votre médecin.",
+  settings:"Réglages",language:"Langue",editName:"Prénom",editStart:"Date de début",saveSet:"Enregistrer",
+  reset:"Effacer toutes mes données",resetQ:"Effacer toutes vos données Taurus Vital sur cet appareil ? C'est définitif.",
+  howMeasure:"Bien mesurer sa tension",safety:"Sécurité",close:"Fermer",
+  catNormal:"Normale",catElev:"Élevée",catS1:"Haute · stade 1",catS2:"Haute · stade 2",catCrit:"Très haute",catLow:"Basse",
+  catNote:"Catégories basées sur les repères de l'American Heart Association, à titre indicatif.",
+  critT:"Mesure très haute",
+  critB:"Asseyez-vous au calme, attendez 1 minute et mesurez à nouveau. Si elle reste à 180/120 ou plus, contactez votre médecin immédiatement. Si vous avez aussi une douleur dans la poitrine, un essoufflement, une douleur dans le dos, un engourdissement ou une faiblesse, un trouble de la vue ou des difficultés à parler, appelez les secours maintenant (15 ou 112).",
+  lowT:"Mesure basse",lowB:"Si vous vous sentez étourdi, faible ou mal, asseyez-vous ou allongez-vous et contactez votre médecin.",
+  disc:"Taurus Vital est un programme éducatif d'organisation personnelle et d'auto-suivi. Il ne remplace pas une consultation médicale, un diagnostic ou un traitement. Ne modifiez ni n'arrêtez aucun médicament sans en parler à votre médecin.",
+  phases:["Adaptation","Intensification","Consolidation"],
+  phaseDesc:["Jours 1 à 7 : mise en place de votre routine et premières mesures pour créer une base de comparaison.","Jours 8 à 14 : maintien du rituel, suivi régulier et observation de vos réactions personnelles.","Jours 15 à 21 : régularité et bilan final de tout ce que vous avez noté."],
+  sym:{none:"Aucun",headache:"Maux de tête",dizzy:"Vertiges",fatigue:"Fatigue",palp:"Palpitations",swelling:"Gonflements",vision:"Vue trouble",breath:"Essoufflement",nose:"Saignement de nez"},
+  measure:["Évitez café, tabac et effort dans les 30 minutes avant.","Videz votre vessie, puis restez assis au calme 5 minutes.","Dos appuyé, pieds à plat au sol, jambes non croisées.","Brassard sur le bras nu, bras posé à hauteur du cœur.","Ne parlez pas pendant la mesure. Faites 2 mesures à 1 minute d'écart."],
+  medsDone:"{a} sur {b}",today:"Aujourd'hui",welcomeBack:"Bon retour",
+  finishedT:"21 jours terminés",finishedS:"Ouvrez votre bilan final et gardez-le pour votre prochain rendez-vous médical."
+}};
+
+/* ---------- 21 days ---------- */
+const PH_PREP={
+ en:["Have your blood pressure monitor ready, a chair with a back and a glass of water. No caffeine, smoking or exercise in the 30 minutes before.","Same setup as week 1: monitor ready, seated, rested 5 minutes. Plan a 10-minute walk at some point today.","Same setup, same time of day. Keep your routine simple and repeatable."],
+ fr:["Préparez votre tensiomètre, une chaise avec dossier et un verre d'eau. Pas de café, de tabac ni d'effort dans les 30 minutes avant.","Même installation qu'en semaine 1 : tensiomètre prêt, assis, au repos 5 minutes. Prévoyez une marche de 10 minutes dans la journée.","Même installation, même moment de la journée. Gardez une routine simple et facile à répéter."]};
+const PH_RIT={
+ en:[["Sit quietly for 5 minutes, then take your <b>before</b> reading.","5 minutes of slow breathing: inhale 4 seconds, exhale 6 seconds.","Rest 1 minute, then take your <b>after</b> reading.","Check off your medication and note how you feel."],
+     ["Sit quietly for 5 minutes, then take your <b>before</b> reading.","8 minutes of slow breathing: inhale 4 seconds, exhale 6 seconds.","Rest 1 minute, then take your <b>after</b> reading.","10-minute walk at an easy pace during the day.","Check off your medication and note how you feel."],
+     ["Sit quietly for 5 minutes, then take your <b>before</b> reading.","8 to 10 minutes of slow breathing, at the same time as usual.","Rest 1 minute, then take your <b>after</b> reading.","Keep your daily walk.","Check off your medication and write a short note."]],
+ fr:[["Restez assis au calme 5 minutes, puis prenez votre mesure <b>avant</b>.","5 minutes de respiration lente : inspirez 4 secondes, expirez 6 secondes.","Reposez-vous 1 minute, puis prenez votre mesure <b>après</b>.","Cochez votre traitement et notez comment vous vous sentez."],
+     ["Restez assis au calme 5 minutes, puis prenez votre mesure <b>avant</b>.","8 minutes de respiration lente : inspirez 4 secondes, expirez 6 secondes.","Reposez-vous 1 minute, puis prenez votre mesure <b>après</b>.","Marche de 10 minutes à allure tranquille dans la journée.","Cochez votre traitement et notez comment vous vous sentez."],
+     ["Restez assis au calme 5 minutes, puis prenez votre mesure <b>avant</b>.","8 à 10 minutes de respiration lente, au même moment que d'habitude.","Reposez-vous 1 minute, puis prenez votre mesure <b>après</b>.","Gardez votre marche quotidienne.","Cochez votre traitement et écrivez une courte note."]]};
+const DAYS={
+en:[
+ ["Set up and first baseline","Take your first readings correctly. They become your reference point.","Write down the brand of your monitor and the arm you use: always use the same one."],
+ ["The right position","Focus on posture: back supported, feet flat, arm at heart level.","A cuff that is too small or a crossed leg can change a reading. Check your cuff size on the box."],
+ ["Same time, every day","Choose your measurement time and keep it for the 21 days.","Morning before breakfast and medication, or evening before dinner, are common choices."],
+ ["Hydration","Drink regularly through the day and note your glasses of water.","Plain water is the simplest choice. If you have heart or kidney disease, follow your doctor's fluid advice."],
+ ["Read the labels","Look at the salt (sodium) on 3 products you eat often.","Bread, cheese, cured meats, soups and ready meals are often the biggest sources of salt."],
+ ["Caffeine timing","Note when you have coffee or tea, and keep it away from your measurements.","Measure at least 30 minutes after caffeine so your readings stay comparable."],
+ ["First week review","Complete your readings and open your first report.","Your Adaptation report is your baseline: the next two weeks are compared to it."],
+ ["Start moving","Add a 10-minute walk at an easy pace.","Easy means you can still talk. Stop if you feel chest pain, dizziness or unusual shortness of breath."],
+ ["Longer breathing","Extend your slow breathing to 8 minutes.","Sit comfortably and breathe through the nose if you can. There is no need to force anything."],
+ ["Colorful plate","Add one extra portion of vegetables or fruit today.","If you take potassium-sparing medication or have kidney disease, ask your doctor before changing your intake."],
+ ["Sleep schedule","Go to bed and wake up at regular times.","Screens off 30 minutes before bed helps many people fall asleep more easily."],
+ ["Alcohol awareness","Note any alcohol you drink this week.","Alcohol can affect blood pressure and interact with some medication. Ask your doctor what is right for you."],
+ ["Stress break","Take two 3-minute breaks today, away from your phone.","Use them for slow breathing or a short walk outside."],
+ ["Mid-program review","Complete your readings and open your Intensification report.","Compare it with week 1. Look at trends over several days, not one single reading."],
+ ["Consistency","Same time, same position, same arm.","Consistency is what makes your log useful for you and your doctor."],
+ ["Plan your meals","Plan tomorrow's meals with less salt and more vegetables.","Cooking at home makes it easier to know what you eat."],
+ ["Movement snacks","Stand up and move 2 minutes every hour you sit.","Short, frequent movement adds up over the day."],
+ ["Evening wind-down","Create a calm 15-minute routine before bed.","Dim lights, no screens, slow breathing: keep it simple."],
+ ["Questions for your doctor","Write down 3 questions about your blood pressure and treatment.","Bring your Taurus Vital report to your next appointment."],
+ ["Prepare your review","Look at your dashboard and your notes from the last 3 weeks.","Note what was easy to keep and what was hard."],
+ ["Final review","Complete your last readings and open your final report.","Keep the habits that suited you. Share your report with your doctor if you wish."]],
+fr:[
+ ["Installation et première base","Prenez vos premières mesures correctement. Elles deviennent votre point de référence.","Notez la marque de votre tensiomètre et le bras utilisé : prenez toujours le même."],
+ ["La bonne position","Concentrez-vous sur la posture : dos appuyé, pieds à plat, bras à hauteur du cœur.","Un brassard trop petit ou une jambe croisée peut modifier une mesure. Vérifiez la taille du brassard sur la boîte."],
+ ["Même heure, chaque jour","Choisissez votre heure de mesure et gardez-la pendant les 21 jours.","Le matin avant le petit-déjeuner et le traitement, ou le soir avant le dîner, sont des choix courants."],
+ ["Hydratation","Buvez régulièrement dans la journée et notez vos verres d'eau.","L'eau plate est le plus simple. En cas de maladie cardiaque ou rénale, suivez les consignes de votre médecin."],
+ ["Lire les étiquettes","Regardez le sel (sodium) de 3 produits que vous mangez souvent.","Pain, fromage, charcuterie, soupes et plats préparés sont souvent les plus grandes sources de sel."],
+ ["Le moment du café","Notez quand vous prenez café ou thé, et éloignez-les de vos mesures.","Mesurez au moins 30 minutes après la caféine pour garder des mesures comparables."],
+ ["Bilan de la première semaine","Faites vos mesures et ouvrez votre premier bilan.","Votre bilan Adaptation est votre base : les deux semaines suivantes y seront comparées."],
+ ["Se mettre en mouvement","Ajoutez une marche de 10 minutes à allure tranquille.","Tranquille veut dire que vous pouvez parler. Arrêtez en cas de douleur à la poitrine, de vertige ou d'essoufflement inhabituel."],
+ ["Respiration plus longue","Prolongez votre respiration lente à 8 minutes.","Installez-vous confortablement et respirez par le nez si possible. Inutile de forcer."],
+ ["Assiette colorée","Ajoutez une portion de légumes ou de fruits aujourd'hui.","Si vous prenez un traitement épargneur de potassium ou avez une maladie rénale, demandez à votre médecin avant de changer vos apports."],
+ ["Rythme de sommeil","Couchez-vous et levez-vous à heures régulières.","Couper les écrans 30 minutes avant le coucher aide beaucoup de personnes à s'endormir."],
+ ["Attention à l'alcool","Notez l'alcool que vous buvez cette semaine.","L'alcool peut influencer la tension et interagir avec certains médicaments. Demandez à votre médecin ce qui vous convient."],
+ ["Pause anti-stress","Prenez deux pauses de 3 minutes aujourd'hui, loin du téléphone.","Utilisez-les pour respirer lentement ou marcher un peu dehors."],
+ ["Bilan de mi-parcours","Faites vos mesures et ouvrez votre bilan Intensification.","Comparez-le à la semaine 1. Regardez les tendances sur plusieurs jours, pas une seule mesure."],
+ ["Régularité","Même heure, même position, même bras.","La régularité rend votre carnet utile, pour vous et pour votre médecin."],
+ ["Prévoir ses repas","Prévoyez les repas de demain avec moins de sel et plus de légumes.","Cuisiner à la maison permet de mieux savoir ce que l'on mange."],
+ ["Petits mouvements","Levez-vous et bougez 2 minutes par heure passée assis.","De courts mouvements fréquents finissent par compter sur la journée."],
+ ["Retour au calme le soir","Créez une routine calme de 15 minutes avant le coucher.","Lumière tamisée, pas d'écran, respiration lente : restez simple."],
+ ["Questions pour votre médecin","Notez 3 questions sur votre tension et votre traitement.","Apportez votre bilan Taurus Vital à votre prochain rendez-vous."],
+ ["Préparer le bilan","Regardez votre tableau de bord et vos notes des 3 dernières semaines.","Notez ce qui a été facile à tenir et ce qui a été difficile."],
+ ["Bilan final","Faites vos dernières mesures et ouvrez votre bilan final.","Gardez les habitudes qui vous conviennent. Partagez votre bilan avec votre médecin si vous le souhaitez."]]};
+const SYM_KEYS=["none","headache","dizzy","fatigue","palp","swelling","vision","breath","nose"];
+
+/* ---------- helpers ---------- */
+function L(){return S.lang||"en";}
+function t(k,v){let s=(T[L()]&&T[L()][k]!=null)?T[L()][k]:(T.en[k]!=null?T.en[k]:k);if(v)Object.keys(v).forEach(x=>{s=String(s).replace("{"+x+"}",v[x]);});return s;}
+function LOC(){return L()==="fr"?"fr-FR":"en-US";}
+function fmtDate(d,o){return d.toLocaleDateString(LOC(),o||{day:"numeric",month:"short"});}
+function todayIdx(){if(!S.start)return 1;const d=Math.floor((parseYmd(ymd(new Date()))-parseYmd(S.start))/DAY)+1;return Math.max(1,Math.min(21,d));}
+function rawDayIdx(){if(!S.start)return 1;return Math.floor((parseYmd(ymd(new Date()))-parseYmd(S.start))/DAY)+1;}
+function dateOfDay(n){return new Date(parseYmd(S.start).getTime()+(n-1)*DAY);}
+function phaseOf(n){return n<=7?0:n<=14?1:2;}
+function D(n){return S.days[n]||(S.days[n]={done:false,readings:[],symptoms:[],note:""});}
+function isOpen(n){return n<=rawDayIdx();}
+function cat(sys,dia){
+  if(sys>180||dia>120)return{k:"catCrit",c:"var(--crit)",lvl:5};
+  if(sys<90||dia<60)return{k:"catLow",c:"var(--info)",lvl:0};
+  if(sys>=140||dia>=90)return{k:"catS2",c:"var(--high)",lvl:4};
+  if(sys>=130||dia>=80)return{k:"catS1",c:"var(--warn)",lvl:3};
+  if(sys>=120)return{k:"catElev",c:"#d8cf8a",lvl:2};
+  return{k:"catNormal",c:"var(--ok)",lvl:1};}
+function allReadings(){const out=[];for(let n=1;n<=21;n++){const d=S.days[n];if(d&&d.readings)d.readings.forEach(r=>out.push(Object.assign({day:n},r)));}return out.sort((a,b)=>a.ts-b.ts);}
+function avg(arr,k){const v=arr.map(x=>x[k]).filter(x=>typeof x==="number");return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;}
+function r0(x){return x==null?"–":Math.round(x);}
+function bpStr(s,d){return (s==null||d==null)?"–":r0(s)+"/"+r0(d);}
+function medDayKey(n){return ymd(dateOfDay(n));}
+function medsTakenOn(n){const k=medDayKey(n),log=S.medLog[k]||{};return S.meds.filter(m=>log[m.id]).length;}
+let toastT;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2200);}
+const ICON={
+ logo:'<svg viewBox="0 0 64 64" fill="none"><rect width="64" height="64" rx="16" fill="#110E09" stroke="rgba(232,190,110,.45)"/><path d="M13 19c4 6 10 9 19 9s15-3 19-9" stroke="#E8BE6E" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="39" r="10.5" stroke="#E8BE6E" stroke-width="4"/><path d="M27 39h3l2-4 2 8 2-4h3" stroke="#F6D98F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>',
+ journey:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>',
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ meds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/></svg>',
+ reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+
+/* ---------- state of the view ---------- */
+const V={tab:"today",day:null,when:"before",report:null};
+
+/* ---------- onboarding ---------- */
+function renderOb(){
+  $("#tabs").classList.add("hidden");
+  const lang=L();
+  $("#app").innerHTML=`<div class="ob">
+   <div class="logo">${ICON.logo}</div>
+   <p class="kicker" style="text-align:center">${t("tagline")}</p>
+   <h1 style="text-align:center;margin-top:6px">${t("welcome")}</h1>
+   <p class="muted" style="text-align:center;margin-top:10px">${t("obText")}</p>
+   <div class="card">
+     <div class="seg" style="margin-bottom:4px">${["en","fr"].map(l=>`<button class="${l===lang?"on":""}" onclick="S.lang='${l}';save();renderOb()">${l==="en"?"English":"Français"}</button>`).join("")}</div>
+     <label class="f" for="obName">${t("yourName")}</label><input class="in" id="obName" maxlength="40" autocomplete="given-name" value="${esc(S.name)}">
+     <label class="f" for="obStart">${t("start")}</label><input class="in" id="obStart" type="date" value="${S.start||ymd(new Date())}">
+     <p class="small muted" style="margin-top:6px">${t("startHint")}</p>
+     <div class="check" style="margin-top:12px;border:0;cursor:pointer" onclick="S.accepted=!S.accepted;this.querySelector('.box').classList.toggle('on',S.accepted);this.querySelector('.box').textContent=S.accepted?'✓':''">
+       <div class="box ${S.accepted?"on":""}">${S.accepted?"✓":""}</div><p class="small">${t("accept")}</p></div>
+     <button class="btn" style="margin-top:14px" onclick="finishOb()">${t("begin")}</button>
+   </div>
+   <p class="disc">${t("disc")}</p></div>`;
+}
+function finishOb(){
+  const name=$("#obName").value.trim(),st=$("#obStart").value;
+  if(!name)return toast(t("needName"));
+  if(!S.accepted)return toast(t("needAccept"));
+  S.name=name;S.start=st||ymd(new Date());S.lang=L();save();V.tab="today";V.day=null;render();
+}
+
+/* ---------- tabs ---------- */
+function tabs(){
+  const it=[["today","tabToday","today"],["journey","tabJourney","journey"],["dash","tabDash","dash"],["meds","tabMeds","meds"],["reports","tabReports","reports"]];
+  $("#tabs").classList.remove("hidden");
+  $("#tabsIn").innerHTML=it.map(([k,l,ic])=>`<button class="${V.tab===k?"on":""}" onclick="go('${k}')" aria-label="${t(l)}">${ICON[ic]}<span>${t(l)}</span></button>`).join("");
+}
+function go(k){V.tab=k;V.day=null;V.report=null;render();window.scrollTo(0,0);}
+function header(){return `<header class="top"><div class="brand">${ICON.logo}<div><b>Taurus Vital</b><small>${t("tagline")}</small></div></div>
+  <button class="iconbtn" onclick="openSettings()" aria-label="${t("settings")}">${ICON.gear}</button></header>`;}
+
+/* ---------- day view (Today) ---------- */
+function renderDay(n){
+  const d=D(n),ph=phaseOf(n),dc=DAYS[L()][n-1],open=isOpen(n),isToday=n===todayIdx()&&rawDayIdx()<=21;
+  const doneCount=Object.values(S.days).filter(x=>x.done).length;
+  const lastR=d.readings.length?d.readings[d.readings.length-1]:null;
+  let h=header();
+  if(V.tab==="today"&&rawDayIdx()>21){
+    h+=`<div class="card gold"><p class="kicker">${t("finishedT")}</p><p style="margin-top:6px">${t("finishedS")}</p>
+      <button class="btn" style="margin-top:12px" onclick="V.tab='reports';V.report=2;render()">${t("reportOf",{p:t("phases")[2]})}</button></div>`;
+  }
+  h+=`<div class="card gold">
+    <div class="between"><span class="kicker">${t("phase")} ${ph+1} · ${t("phases")[ph]}</span><span class="pill">${doneCount}/21 ${t("completed")}</span></div>
+    <h1 style="margin-top:8px">${V.tab==="today"&&isToday?t("hello")+", "+esc(S.name)+".":""} ${t("dayOf",{d:n})}</h1>
+    <p class="muted small" style="margin-top:2px">${fmtDate(dateOfDay(n),{weekday:"long",day:"numeric",month:"long"})}</p>
+    <div class="progress" style="margin-top:12px"><i style="width:${doneCount/21*100}%"></i></div>
+    <h3 style="margin-top:14px">${esc(dc[0])}</h3>
+    <p style="margin-top:4px">${esc(dc[1])}</p>
+  </div>`;
+  if(!open){h+=`<div class="card"><p class="empty">${t("futureLock",{date:fmtDate(dateOfDay(n),{day:"numeric",month:"long"})})}</p></div>`;return h;}
+  h+=`<div class="card">
+    <div class="sec"><h4>${t("prep")}</h4><p>${PH_PREP[L()][ph]}</p></div>
+    <div class="sec"><h4>${t("ritual")}</h4><ul>${PH_RIT[L()][ph].map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div class="sec"><h4>${t("reco")}</h4><p>${esc(dc[2])}</p>
+      <button class="btn ghost small" style="margin-top:10px" onclick="openMeasure()">${t("howMeasure")}</button></div>
+  </div>`;
+  /* readings */
+  h+=`<h2>${t("tracking")}</h2><div class="card">
+    <div class="seg"><button class="${V.when==="before"?"on":""}" onclick="V.when='before';render()">${t("beforeRitual")}</button><button class="${V.when==="after"?"on":""}" onclick="V.when='after';render()">${t("afterRitual")}</button></div>
+    <div class="bpin" style="margin-top:12px">
+      <div><small>${t("sys")}</small><input class="in" id="rSys" inputmode="numeric" maxlength="3" placeholder="120" aria-label="${t("sys")}"></div>
+      <div class="sl">/</div>
+      <div><small>${t("dia")}</small><input class="in" id="rDia" inputmode="numeric" maxlength="3" placeholder="80" aria-label="${t("dia")}"></div>
+      <div><small>${t("pulse")} <span style="text-transform:none;font-weight:600">(${t("optional")})</span></small><input class="in" id="rPul" inputmode="numeric" maxlength="3" placeholder="70" aria-label="${t("pulse")}"></div>
+    </div>
+    <button class="btn" style="margin-top:12px" onclick="addReading(${n})">${t("addReading")}</button>
+    ${alertFor(lastR)}
+    <p class="kicker" style="margin-top:16px">${t("readingsToday")}</p>
+    <div>${d.readings.length?d.readings.map((r,i)=>readingRow(r,n,i)).join(""):`<p class="empty">${t("noReadings")}</p>`}</div>
+    <p class="small muted" style="margin-top:8px">${t("catNote")}</p>
+  </div>`;
+  /* symptoms */
+  h+=`<div class="card"><p class="kicker">${t("symptoms")}</p><div class="chips" style="margin-top:10px">${SYM_KEYS.map(k=>`<button class="chip ${d.symptoms.includes(k)?"on":""}" onclick="toggleSym(${n},'${k}')">${t("sym")[k]}</button>`).join("")}</div></div>`;
+  /* meds */
+  h+=`<div class="card"><div class="between"><p class="kicker">${t("medsToday")}</p>${S.meds.length?`<span class="pill">${t("medsDone",{a:medsTakenOn(n),b:S.meds.length})}</span>`:""}</div>
+    ${S.meds.length?S.meds.map(m=>{const on=!!(S.medLog[medDayKey(n)]||{})[m.id];return `<div class="check" style="cursor:pointer" onclick="toggleMed(${n},'${m.id}')"><div class="box ${on?"on":""}">${on?"✓":""}</div><div><b>${esc(m.name)}</b>${m.dose?` · ${esc(m.dose)}`:""}<div class="small muted">${m.time?esc(m.time):""}</div></div></div>`;}).join(""):`<p class="small muted" style="margin-top:8px">${t("noMedsYet")}</p>`}
+  </div>`;
+  /* note */
+  h+=`<div class="card"><label class="kicker" for="dNote">${t("note")}</label>
+    <textarea class="in" id="dNote" style="margin-top:10px" placeholder="${t("notePh")}" onchange="D(${n}).note=this.value;save();toast(t('saved'))">${esc(d.note)}</textarea></div>`;
+  /* complete */
+  h+= d.done
+    ? `<div class="card gold"><div class="between"><b style="color:var(--gold2)">✓ ${t("dayDone",{d:n})}</b><button class="btn ghost small" onclick="D(${n}).done=false;save();render()">${t("undo")}</button></div></div>`
+    : `<button class="btn" style="margin-top:14px" onclick="completeDay(${n})">${t("markDone",{d:n})}</button>`;
+  h+=`<p class="disc">${t("disc")}</p>`;
+  return h;
+}
+function readingRow(r,n,i){const c=cat(r.sys,r.dia);const tm=new Date(r.ts).toLocaleTimeString(LOC(),{hour:"2-digit",minute:"2-digit"});
+  return `<div class="reading"><div><span class="kicker" style="font-size:10.5px">${r.when==="after"?t("after"):t("before")} · ${tm}</span>
+    <div class="v">${r.sys}/${r.dia}<small>mmHg${r.pulse?` · ${r.pulse} bpm`:""}</small></div></div>
+    <div class="row"><span class="cat" style="color:${c.c}">${t(c.k)}</span><button class="del" aria-label="Delete" onclick="delReading(${n},${i})">×</button></div></div>`;}
+function alertFor(r){if(!r)return "";const c=cat(r.sys,r.dia);
+  if(c.lvl===5)return `<div class="alert crit"><b>⚠ ${t("critT")}</b><br>${t("critB")}</div>`;
+  if(c.lvl===0)return `<div class="alert info"><b>${t("lowT")}</b><br>${t("lowB")}</div>`;
+  return "";}
+function num(id){const v=String($(id).value||"").replace(/\D/g,"");return v?parseInt(v,10):null;}
+function addReading(n){
+  const sys=num("#rSys"),dia=num("#rDia"),pulse=num("#rPul");
+  if(sys==null||dia==null||sys<60||sys>260||dia<30||dia>160||sys<=dia||(pulse!=null&&(pulse<30||pulse>220)))return toast(t("invalid"));
+  D(n).readings.push({when:V.when,sys,dia,pulse:pulse||null,ts:Date.now()});
+  if(V.when==="before")V.when="after";
+  save();render();toast(t("saved"));
+}
+function delReading(n,i){D(n).readings.splice(i,1);save();render();toast(t("deleted"));}
+function toggleSym(n,k){const d=D(n);
+  if(k==="none"){d.symptoms=d.symptoms.includes("none")?[]:["none"];}
+  else{d.symptoms=d.symptoms.filter(x=>x!=="none");d.symptoms=d.symptoms.includes(k)?d.symptoms.filter(x=>x!==k):d.symptoms.concat(k);}
+  save();render();}
+function toggleMed(n,id){const k=medDayKey(n);S.medLog[k]=S.medLog[k]||{};S.medLog[k][id]=!S.medLog[k][id];save();render();}
+function completeDay(n){const d=D(n);if(!d.readings.length)return toast(t("needReading"));
+  const note=$("#dNote");if(note)d.note=note.value;d.done=true;save();render();toast(t("dayDone",{d:n}));}
+
+/* ---------- journey ---------- */
+function renderJourney(){
+  let h=header()+`<h1 style="margin-top:6px">${t("journeyT")}</h1><p class="muted small" style="margin-top:4px">${t("journeyS")}</p>`;
+  const td=todayIdx();
+  [0,1,2].forEach(p=>{
+    const from=p*7+1,to=p*7+7,done=[...Array(7)].filter((_,i)=>D(from+i).done).length;
+    h+=`<div class="phase-h"><b>${p+1}. ${t("phases")[p]}</b><span>${done}/7</span></div><p class="small muted" style="margin-bottom:10px">${t("phaseDesc")[p]}</p><div class="days">`;
+    for(let n=from;n<=to;n++){const d=S.days[n],open=isOpen(n);
+      h+=`<button class="day ${d&&d.done?"done":""} ${n===td&&rawDayIdx()<=21?"today":""} ${open?"":"lock"}" onclick="V.day=${n};V.tab='journey';render();window.scrollTo(0,0)" aria-label="${t("day")} ${n}">${n}${d&&d.readings&&d.readings.length&&!d.done?"<i></i>":""}</button>`;}
+    h+=`</div>`;
+  });
+  h+=`<p class="disc">${t("disc")}</p>`;
+  return h;
+}
+
+/* ---------- dashboard ---------- */
+function renderDash(){
+  const all=allReadings();let h=header()+`<h1 style="margin-top:6px">${t("dashT")}</h1>`;
+  if(!all.length)return h+`<div class="card"><p class="empty">${t("noData")}</p><button class="btn" onclick="go('today')">${t("tabToday")}</button></div>`;
+  const last=all[all.length-1],lc=cat(last.sys,last.dia);
+  const td=todayIdx(),last7=all.filter(r=>r.day>td-7);
+  const doneDays=Object.values(S.days).filter(x=>x.done).length;
+  let medTot=0,medOk=0;if(S.meds.length){for(let n=1;n<=Math.min(td,21);n++){medTot+=S.meds.length;medOk+=medsTakenOn(n);}}
+  h+=`<div class="card gold"><div class="between"><p class="kicker">${t("latest")}</p><span class="cat" style="color:${lc.c}">${t(lc.k)}</span></div>
+     <p style="font-family:var(--serif);font-size:40px;color:var(--cream);line-height:1.1;margin-top:6px">${last.sys}/${last.dia} <span style="font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:700">mmHg${last.pulse?` · ${last.pulse} bpm`:""}</span></p>
+     <p class="small muted">${t("day")} ${last.day} · ${last.when==="after"?t("after"):t("before")} · ${new Date(last.ts).toLocaleString(LOC(),{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</p>${alertFor(last)}</div>`;
+  h+=`<div class="grid2" style="margin-top:12px">
+     <div class="stat"><b>${bpStr(avg(last7,"sys"),avg(last7,"dia"))}</b><span>${t("avg7")}</span></div>
+     <div class="stat"><b>${bpStr(avg(all,"sys"),avg(all,"dia"))}</b><span>${t("avgAll")}</span></div></div>
+   <div class="grid3" style="margin-top:8px">
+     <div class="stat"><b>${all.length}</b><span>${t("readings")}</span></div>
+     <div class="stat"><b>${doneDays}/21</b><span>${t("adherence")}</span></div>
+     <div class="stat"><b>${S.meds.length?Math.round(medOk/medTot*100)+"%":"–"}</b><span>${t("medAdh")}</span></div></div>`;
+  h+=`<div class="card"><p class="kicker">${t("trend")}</p><p class="small muted" style="margin-top:2px">${t("trendS")}</p>${chart(all)}</div>`;
+  /* history table */
+  const byDay={};all.forEach(r=>{(byDay[r.day]=byDay[r.day]||[]).push(r);});
+  const rows=Object.keys(byDay).map(Number).sort((a,b)=>b-a);
+  h+=`<div class="card"><p class="kicker">${t("history")}</p><table class="t"><thead><tr><th>${t("day")}</th><th>${t("before")}</th><th>${t("after")}</th><th>${t("pulse")}</th></tr></thead><tbody>`+
+    rows.map(n=>{const a=byDay[n],b=a.filter(r=>r.when!=="after"),f=a.filter(r=>r.when==="after");
+      return `<tr><td>${n} <span class="muted small">${fmtDate(dateOfDay(n))}</span></td><td class="n">${b.length?bpStr(avg(b,"sys"),avg(b,"dia")):"–"}</td><td class="n">${f.length?bpStr(avg(f,"sys"),avg(f,"dia")):"–"}</td><td class="n">${r0(avg(a,"pulse"))}</td></tr>`;}).join("")+
+    `</tbody></table></div><button class="btn ghost" style="margin-top:12px" onclick="exportCsv()">${t("exportCsv")}</button><p class="disc">${t("disc")}</p>`;
+  return h;
+}
+function chart(all){
+  const byDay={};all.forEach(r=>{(byDay[r.day]=byDay[r.day]||[]).push(r);});
+  const pts=Object.keys(byDay).map(Number).sort((a,b)=>a-b).map(n=>({n,s:avg(byDay[n],"sys"),d:avg(byDay[n],"dia")}));
+  const W=340,H=190,l=34,r=56,tp=12,b=26;
+  const lo=Math.floor((Math.min(...pts.map(p=>p.d))-10)/10)*10,hi=Math.ceil((Math.max(...pts.map(p=>p.s))+10)/10)*10;
+  const x=n=>l+(n-1)/20*(W-l-r),y=v=>tp+(hi-v)/(hi-lo)*(H-tp-b);
+  let g="";for(let v=lo;v<=hi;v+=(hi-lo>80?20:10)){g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(232,190,110,.10)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#7a6c55">${v}</text>`;}
+  [1,7,14,21].forEach(n=>{g+=`<text x="${x(n)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a6c55">${t("day")[0]}${n}</text>`;});
+  [7.5,14.5].forEach(n=>{g+=`<line x1="${x(n)}" x2="${x(n)}" y1="${tp}" y2="${H-b}" stroke="rgba(232,190,110,.18)" stroke-dasharray="3 4"/>`;});
+  const line=(k,c)=>{const p=pts.map(q=>`${x(q.n)},${y(q[k])}`).join(" ");
+    return (pts.length>1?`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`:"")+
+      pts.map(q=>`<circle cx="${x(q.n)}" cy="${y(q[k])}" r="3.4" fill="${c}"/>`).join("");};
+  const lp=pts[pts.length-1];
+  const lab=`<text x="${x(lp.n)+8}" y="${y(lp.s)+4}" font-size="11" font-weight="700" fill="#F6D98F">${t("sys")}</text><text x="${x(lp.n)+8}" y="${y(lp.d)+4}" font-size="11" font-weight="700" fill="#C9B79A">${t("dia")}</text>`;
+  const hit=pts.map(q=>`<rect x="${x(q.n)-7}" y="${tp}" width="14" height="${H-tp-b}" fill="transparent" data-tip="${t("day")} ${q.n} · ${r0(q.s)}/${r0(q.d)} mmHg" data-x="${x(q.n)}" data-y="${y(q.s)}"/>`).join("");
+  return `<div class="chart" id="chartBox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t("trend")}">${g}${line("d","#C9B79A")}${line("s","#F6D98F")}${lab}${hit}</svg><div class="tip" id="chartTip"></div></div>
+   <div class="legend"><span><i style="background:#F6D98F"></i>${t("sys")}</span><span><i style="background:#C9B79A"></i>${t("dia")}</span></div>`;
+}
+function bindChart(){const box=$("#chartBox");if(!box)return;const tip=$("#chartTip"),svg=box.querySelector("svg");
+  box.querySelectorAll("rect[data-tip]").forEach(rc=>{const show=()=>{const sc=svg.getBoundingClientRect().width/340;tip.textContent=rc.dataset.tip;tip.style.left=(rc.dataset.x*sc)+"px";tip.style.top=(rc.dataset.y*sc)+"px";tip.style.display="block";};
+    rc.addEventListener("mouseenter",show);rc.addEventListener("click",show);rc.addEventListener("mouseleave",()=>tip.style.display="none");});}
+function exportCsv(){
+  const rows=[["day","date","time","moment","systolic","diastolic","pulse"]].concat(allReadings().map(r=>{const d=new Date(r.ts);return [r.day,ymd(d),pad(d.getHours())+":"+pad(d.getMinutes()),r.when,r.sys,r.dia,r.pulse||""];}));
+  const blob=new Blob([rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="taurus-vital-readings.csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+
+/* ---------- medication ---------- */
+function renderMeds(){
+  let h=header()+`<h1 style="margin-top:6px">${t("medsT")}</h1><p class="muted small" style="margin-top:4px">${t("medsS")}</p>`;
+  h+=`<div class="card"><label class="f" for="mName" style="margin-top:0">${t("medName")}</label><input class="in" id="mName" maxlength="60">
+     <div class="grid2"><div><label class="f" for="mDose">${t("dose")}</label><input class="in" id="mDose" maxlength="30" placeholder="5 mg"></div>
+     <div><label class="f" for="mTime">${t("time")}</label><input class="in" id="mTime" type="time"></div></div>
+     <button class="btn" style="margin-top:14px" onclick="addMed()">${t("addMed")}</button></div>`;
+  const n=todayIdx();
+  if(S.meds.length){h+=`<div class="card"><div class="between"><p class="kicker">${t("takenToday")}</p><span class="pill">${t("medsDone",{a:medsTakenOn(n),b:S.meds.length})}</span></div>`+
+    S.meds.map(m=>{const on=!!(S.medLog[medDayKey(n)]||{})[m.id];return `<div class="check"><div class="box ${on?"on":""}" style="cursor:pointer" onclick="toggleMed(${n},'${m.id}')">${on?"✓":""}</div><div style="flex:1"><b>${esc(m.name)}</b>${m.dose?` · ${esc(m.dose)}`:""}<div class="small muted">${m.time?esc(m.time):""}</div></div><button class="btn ghost small" onclick="delMed('${m.id}')">${t("remove")}</button></div>`;}).join("")+`</div>`;}
+  h+=`<div class="alert info">${t("medNote")}</div><p class="disc">${t("disc")}</p>`;
+  return h;
+}
+function addMed(){const name=$("#mName").value.trim();if(!name)return toast(t("medNeed"));
+  S.meds.push({id:"m"+Date.now().toString(36),name,dose:$("#mDose").value.trim(),time:$("#mTime").value});save();render();toast(t("saved"));}
+function delMed(id){S.meds=S.meds.filter(m=>m.id!==id);save();render();}
+
+/* ---------- reports ---------- */
+function renderReports(){
+  if(V.report!=null)return renderReport(V.report);
+  let h=header()+`<h1 style="margin-top:6px">${t("reportsT")}</h1><p class="muted small" style="margin-top:4px">${t("reportsS")}</p>`;
+  const raw=rawDayIdx();
+  [0,1,2].forEach(p=>{const end=(p+1)*7,ok=raw>=end;
+    h+=`<div class="card ${ok?"gold":""}"><div class="between"><div><p class="kicker">${t("phase")} ${p+1}</p><h3 style="margin-top:4px">${t("phases")[p]}</h3><p class="small muted">${t("day")} ${p*7+1}–${end}</p></div>
+      ${ok?`<button class="btn small" onclick="V.report=${p};render();window.scrollTo(0,0)">${t("open")}</button>`:`<span class="pill" style="opacity:.7">${t("availOn",{d:end})}</span>`}</div></div>`;});
+  return h+`<p class="disc">${t("disc")}</p>`;
+}
+function renderReport(p){
+  const from=p*7+1,to=p*7+7,days=[...Array(7)].map((_,i)=>from+i);
+  const rs=allReadings().filter(r=>r.day>=from&&r.day<=to),b=rs.filter(r=>r.when!=="after"),f=rs.filter(r=>r.when==="after");
+  /* paired difference: same day, before vs after */
+  const diffs=[];days.forEach(n=>{const db=rs.filter(r=>r.day===n&&r.when!=="after"),da=rs.filter(r=>r.day===n&&r.when==="after");if(db.length&&da.length)diffs.push({s:avg(da,"sys")-avg(db,"sys"),d:avg(da,"dia")-avg(db,"dia")});});
+  const sgn=x=>x==null?"–":(x>0?"+":"")+Math.round(x);
+  const lo=rs.length?rs.reduce((a,r)=>r.sys<a.sys?r:a):null,hi=rs.length?rs.reduce((a,r)=>r.sys>a.sys?r:a):null;
+  const sc={};days.forEach(n=>(D(n).symptoms||[]).forEach(k=>{if(k!=="none")sc[k]=(sc[k]||0)+1;}));
+  const top=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  let mt=0,mo=0;if(S.meds.length)days.forEach(n=>{mt+=S.meds.length;mo+=medsTakenOn(n);});
+  const notes=days.filter(n=>D(n).note&&D(n).note.trim());
+  const prev=p>0?allReadings().filter(r=>r.day>=(p-1)*7+1&&r.day<=p*7):null;
+  let h=header()+`<button class="btn ghost small noprint" onclick="V.report=null;render()">‹ ${t("tabReports")}</button>
+   <div class="card gold"><p class="kicker">Taurus Vital · ${esc(S.name)}</p><h1 style="margin-top:6px">${t("reportOf",{p:t("phases")[p]})}</h1>
+   <p class="muted small">${t("day")} ${from}–${to} · ${fmtDate(dateOfDay(from),{day:"numeric",month:"long"})} – ${fmtDate(dateOfDay(to),{day:"numeric",month:"long",year:"numeric"})}</p></div>
+   <div class="grid3" style="margin-top:12px"><div class="stat"><b>${days.filter(n=>D(n).done).length}/7</b><span>${t("rDays")}</span></div><div class="stat"><b>${rs.length}</b><span>${t("rReadings")}</span></div><div class="stat"><b>${S.meds.length?Math.round(mo/mt*100)+"%":"–"}</b><span>${t("rMeds")}</span></div></div>
+   <div class="grid2" style="margin-top:8px"><div class="stat"><b>${bpStr(avg(b,"sys"),avg(b,"dia"))}</b><span>${t("rBefore")}</span></div><div class="stat"><b>${bpStr(avg(f,"sys"),avg(f,"dia"))}</b><span>${t("rAfter")}</span></div></div>
+   <div class="card"><table class="t"><tbody>
+     <tr><td>${t("rDiff")}</td><td class="n">${diffs.length?sgn(avg(diffs,"s"))+"/"+sgn(avg(diffs,"d"))+" mmHg":"–"}</td></tr>
+     <tr><td>${t("rRange")}</td><td class="n">${lo?lo.sys+"/"+lo.dia+" · "+hi.sys+"/"+hi.dia:"–"}</td></tr>
+     ${prev&&prev.length?`<tr><td>${t("phases")[p-1]} (${t("avgAll").toLowerCase()})</td><td class="n">${bpStr(avg(prev,"sys"),avg(prev,"dia"))}</td></tr>`:""}
+     <tr><td>${t("rSym")}</td><td>${top.length?top.map(([k,c])=>`${t("sym")[k]} (${c})`).join(", "):t("rNoSym")}</td></tr>
+   </tbody></table></div>`;
+  h+=`<div class="card"><p class="kicker">${t("history")}</p><table class="t"><thead><tr><th>${t("day")}</th><th>${t("before")}</th><th>${t("after")}</th><th>${t("pulse")}</th></tr></thead><tbody>`+
+    days.map(n=>{const a=rs.filter(r=>r.day===n),bb=a.filter(r=>r.when!=="after"),ff=a.filter(r=>r.when==="after");return `<tr><td>${n} <span class="muted small">${fmtDate(dateOfDay(n))}</span></td><td class="n">${bb.length?bpStr(avg(bb,"sys"),avg(bb,"dia")):"–"}</td><td class="n">${ff.length?bpStr(avg(ff,"sys"),avg(ff,"dia")):"–"}</td><td class="n">${r0(avg(a,"pulse"))}</td></tr>`;}).join("")+`</tbody></table></div>`;
+  if(notes.length)h+=`<div class="card"><p class="kicker">${t("rNotes")}</p>${notes.map(n=>`<p style="margin-top:8px"><b>${t("day")} ${n}.</b> ${esc(D(n).note)}</p>`).join("")}</div>`;
+  h+=`<p class="small muted" style="margin-top:12px">${t("rDisc")} ${t("catNote")}</p>
+    <div class="grid2 noprint" style="margin-top:12px"><button class="btn" onclick="window.print()">${t("print")}</button><button class="btn ghost" onclick="exportCsv()">${t("exportCsv")}</button></div>`;
+  return h;
+}
+
+/* ---------- sheets ---------- */
+function sheet(html){const bg=document.createElement("div");bg.className="sheet-bg";bg.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><div class="handle"></div>${html}<button class="btn ghost" style="margin-top:16px" onclick="closeSheet()">${t("close")}</button></div>`;
+  bg.addEventListener("click",e=>{if(e.target===bg)closeSheet();});document.body.appendChild(bg);}
+function closeSheet(){document.querySelectorAll(".sheet-bg").forEach(x=>x.remove());}
+function openMeasure(){sheet(`<h2 style="margin-top:0">${t("howMeasure")}</h2><ul style="padding-left:18px">${t("measure").map(x=>`<li style="margin:8px 0">${x}</li>`).join("")}</ul>
+  <div class="alert crit" style="margin-top:14px"><b>${t("safety")}</b><br>${t("critB")}</div>`);}
+function openSettings(){sheet(`<h2 style="margin-top:0">${t("settings")}</h2>
+  <label class="f">${t("language")}</label><div class="seg">${["en","fr"].map(l=>`<button class="${l===L()?"on":""}" onclick="S.lang='${l}';save();closeSheet();render();openSettings()">${l==="en"?"English":"Français"}</button>`).join("")}</div>
+  <label class="f" for="sName">${t("editName")}</label><input class="in" id="sName" maxlength="40" value="${esc(S.name)}">
+  <label class="f" for="sStart">${t("editStart")}</label><input class="in" id="sStart" type="date" value="${S.start}">
+  <button class="btn" style="margin-top:14px" onclick="saveSettings()">${t("saveSet")}</button>
+  <button class="btn ghost" style="margin-top:10px;color:#f3a3a3;border-color:rgba(229,72,77,.5)" onclick="resetAll()">${t("reset")}</button>
+  <p class="disc">${t("disc")}</p>`);}
+function saveSettings(){const n=$("#sName").value.trim(),st=$("#sStart").value;if(n)S.name=n;if(st)S.start=st;save();closeSheet();render();toast(t("saved"));}
+function resetAll(){if(!confirm(t("resetQ")))return;try{localStorage.removeItem(KEY);}catch(e){}closeSheet();load();V.tab="today";V.day=null;render();}
+
+/* ---------- render ---------- */
+function render(){
+  document.documentElement.lang=L();
+  if(!S.start||!S.accepted||!S.name)return renderOb();
+  tabs();
+  let h="";
+  if(V.tab==="today")h=renderDay(todayIdx());
+  else if(V.tab==="journey")h=V.day?`${header()}<button class="btn ghost small" onclick="V.day=null;render()">‹ ${t("tabJourney")}</button>`+renderDay(V.day).replace(header(),""):renderJourney();
+  else if(V.tab==="dash")h=renderDash();
+  else if(V.tab==="meds")h=renderMeds();
+  else if(V.tab==="reports")h=renderReports();
+  $("#app").innerHTML=h;
+  if(V.tab==="dash")bindChart();
+}
+load();
+if(!S.lang)S.lang=/^fr/i.test(navigator.language||"")?"fr":"en";
+render();
+</script>
+</body>
+</html>
